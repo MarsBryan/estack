@@ -1,0 +1,53 @@
+# eStack — Embedded Engineering Agent Stack
+
+V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
+
+本仓库是独立编写的轻量化工作流实现，受 pstack 思路启发；没有复制或 fork 上游代码，也未声明与其 API 兼容。
+
+## 使用方式
+
+1. 将 `templates/AGENTS.md` 复制到目标固件项目根目录；已有 AGENTS.md 时手工合并，不覆盖。
+2. 将本仓库放在目标项目的 `estack/`（或在 AGENTS.md 中指定实际路径）。
+3. 从 `profiles/` 选择产品类型，填写目标项目的板卡、SDK、工具链和验收阈值。
+4. 在支持读取项目文件的 Agent 中明确要求：读取 `estack/skills/embedded-mode/SKILL.md`，执行任务。
+5. 按任务选择一个 playbook，按需读取 Skill。默认单 Agent，不要求多 Agent 或生成大量文档。
+
+如需 Harness 原生 Skill 自动发现，请按其实际版本安装或链接 skills 子目录；本版本提供通用文件读取方式，不保证自动发现。
+
+## 工作流
+
+| 类型 | 路径 |
+|---|---|
+| 功能开发 | [feature](playbooks/feature.md) |
+| 缺陷修复 | [bugfix](playbooks/bugfix.md) |
+| 平台移植 | [porting](playbooks/porting.md) |
+| 性能优化 | [optimization](playbooks/optimization.md) |
+
+## 核心约束
+
+- 不猜测引脚、寄存器、射频参数、SDK API 或硬件测量结果。
+- 区分编译通过、软件测试通过、实机通过和待验证。
+- 保留现有用户改动；未经授权不擦除 Flash、不烧录、不更改安全配置或发布。
+- 不把密钥、设备身份凭据、客户数据和私有日志提交到 Git。
+- 默认最小变更、可回退、按风险选择验证。
+
+## CLI 适配
+
+将 `tools/project.example.json` 复制为固件项目下的 `estack-tools.json`，填入真实命令。示例中的空命令不可执行。运行：
+
+```sh
+python estack/tools/run.py --config estack-tools.json build
+python estack/tools/run.py --config estack-tools.json test
+python estack/tools/run.py --config estack-tools.json flash --allow-flash
+```
+
+配置中的 cwd 相对配置文件所在目录；命令使用 argv 数组，不经过 shell。烧录前核对板卡与镜像，CLI 开关不是硬件安全保证。默认不执行烧录。
+
+## 自检
+
+```sh
+python tools/check.py
+python -m unittest discover -s tests -v
+```
+
+当前版本不包含特定厂商 SDK 的可运行烧录配置；未在实际 Beacon/通信模组上验证。
