@@ -1,0 +1,8 @@
+{
+  "cwd": ".",
+  "commands": {
+    "build": [],
+    "flash": [],
+    "test": []
+  }
+}

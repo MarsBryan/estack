@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+estack-tools.json
+.env
+logs/
+artifacts/
