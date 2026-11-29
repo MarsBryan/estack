@@ -1,3 +1,8 @@
 # eStack repository instructions
 
-This repository maintains reusable embedded engineering workflows, not product firmware. Keep Skills concise, independent of vendor SDKs, and consistent with playbooks and the hierarchical knowledge index (knowledge/README.md). Use evidence-based verification. Install requirements.txt in an isolated environment; run `python tools/check.py` and `python -m unittest discover -s tests -v` before delivery. Do not add secrets or pretend a simulated flash is a hardware test.
+Reusable embedded engineering workflows, not product firmware.
+
+- Skill/playbook changes: follow [agent-writing rules](docs/agent-writing.md) and preserve accepted [ADRs](docs/adr/README.md).
+- Knowledge changes: follow [knowledge index](knowledge/README.md).
+- Data or CLI changes: consult [contracts](docs/architecture/data-contracts.md) and [execution](docs/architecture/execution-layer.md).
+- Before delivery, install requirements.txt in an isolated environment; run `python tools/check.py` and `python -m unittest discover -s tests -v`. Report actual results; simulation is not hardware evidence. Keep secrets out of Git.

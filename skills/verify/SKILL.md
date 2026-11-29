@@ -1,11 +1,13 @@
 ---
 name: verify
-description: 按验收条件与风险选择验证层级，记录真实证据，为 G4 提供依据。
+description: Verify：执行验收、回归、实机、空口或性能测试，记录 Evidence 并判断 G4。
 ---
 
 # verify
 
-读取验收条件、目标板、风险和必要验证项。逐项选择层级：
+## 1. Map acceptance
+
+为每个验收条件及风险选择必要层级：
 
 | Level | 验证 | 示例 |
 | --- | --- | --- |
@@ -16,18 +18,24 @@ description: 按验收条件与风险选择验证层级，记录真实证据，�
 | L5 | 无线协议 | BLE 空口、网关/网络日志 |
 | L6 | 性能 | 功耗、RF、时序测量 |
 
-执行前核对命令、工具、目标及授权；工具名或 CLI 开关不代表授权。未获授权不烧录、擦除或发布。
+完成：每项验收对应必要 check、预期及层级；不适用项有影响分析依据。
 
-逐项记录验收条件、层级、命令/步骤、执行来源（工具/人工）、时间、Git/固件标识、板卡、配置、仪器条件、预期、实际、证据引用及状态。
+## 2. Execute and capture
 
-| Status | 含义 |
+核对命令、工具、目标及真实授权，遵守 embedded-mode 限制。逐项记录验收、层级、命令/步骤、来源（工具/人工）、时间、Git/固件、board、配置、仪器条件、预期、实际、证据引用及状态（按适用性）。结构化 Evidence：读 [Data Contracts](../../docs/architecture/data-contracts.md)、[Execution Layer](../../docs/architecture/execution-layer.md)，按 schema 使用 evidence.py 录入。
+
+| Status | 判定 |
 | --- | --- |
-| PASS | 实际执行，证据有效且满足验收 |
-| FAIL | 实际执行但未满足验收 |
+| PASS | 实际执行、证据有效且满足验收 |
+| FAIL | 实际执行但未达验收 |
 | NOT_RUN | 未执行 |
-| BLOCKED | 缺条件无法执行 |
-| NOT_APPLICABLE | 经影响分析确认不适用，记录理由 |
+| BLOCKED | 缺条件 |
+| NOT_APPLICABLE | 经影响分析不适用，有理由 |
 
-未执行、模拟或编译通过不能代替实机、空口及性能 PASS。必要测试不得为规避验证而改为 NOT_APPLICABLE。人工报告注明来源及条件。证据与当前验收对象不一致时失效，重新验证受影响项。不伪造日志或记录敏感数据。
+完成：每项 check 有真实状态、证据或缺失原因；人工报告标来源，保护敏感日志。模拟、构建、退出码不能替代必要 L4–L6 实测。
 
-输出逐项状态、证据、失败原因、人工步骤及 G4 建议。必要项全部有效 PASS 才满足 G4；缺证据时报告阻塞，失败交回 embedded-mode 修复或重新规划。按 schemas/evidence.schema.json 记录证据，可通过 tools/validate.py evidence 校验结构。使用 tools/evidence.py 录入观察、tools/gate.py 检查声明项和当前指纹；结构合法或机器一致性通过不等于工程 G4 已通过。Runner 退出码仅为证据来源，不自动标 PASS。
+## 3. Decide G4
+
+核对 Evidence 与当前 Git、配置、板卡、产物；失效则重验。必要项全部有效 PASS 才建议 G4 PASS，不能用 NOT_APPLICABLE 规避。结构化任务使用 gate.py 核对声明项；工具一致性不证明未遗漏检查。
+
+完成：逐项结果、Evidence、失败/阻塞原因及人工步骤齐备；失败交 embedded-mode 修复或重规划。
