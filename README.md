@@ -6,13 +6,13 @@ V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
 
 ## V0.2.0 设计基线
 
-下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。以下接入及 CLI 用法仍对应 V0.1.0；知识库迁移、Schema、Python 状态和门禁工具待实现，V0.2.0 尚未发布。
+下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。已完成 [分层知识库](knowledge/README.md) 与 [知识迁移规范](docs/architecture/knowledge-management.md)。Schema、Python 状态和门禁工具及全局安装机制仍待实现，V0.2.0 尚未发布。
 
 ## 使用方式
 
 1. 将 `templates/AGENTS.md` 复制到目标固件项目根目录；已有 AGENTS.md 时手工合并，不覆盖。
 2. 将本仓库放在目标项目的 `estack/`（或在 AGENTS.md 中指定实际路径）。
-3. 从 `profiles/` 选择产品类型，填写目标项目的板卡、SDK、工具链和验收阈值。
+3. 在项目规则中声明适用技术领域（可多选，如 beacon、ble、low-power），填写板卡、SDK、工具链及验收阈值；按任务读取 [知识索引](knowledge/README.md) 的相关条目。具体项目知识保存在项目 `.estack/knowledge/`（按需创建）。
 4. 在支持读取项目文件的 Agent 中明确要求：读取 `estack/skills/embedded-mode/SKILL.md`，执行任务。
 5. 按任务选择一个 playbook，按需读取 Skill。默认单 Agent，不要求多 Agent 或生成大量文档。
 

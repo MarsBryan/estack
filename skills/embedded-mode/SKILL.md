@@ -11,9 +11,9 @@ description: 嵌入式工程入口；按任务类型和风险动态选择 Skills
 
 - 确认目标项目根、授权范围、适用 AGENTS.md、Git 基线及用户已有改动；只读任务不修改工程。
 - 优先读取 .estack/project.yaml、目标 board/SoC、SDK、构建方式、验收约束与 eStack 版本；缺项标 UNKNOWN，不猜测硬件参数。检查相关源码、规格及测试。
-- 核对共享 eStack 固定版本，不自动升级。按任务加载项目知识、相关领域/通用知识及必要 Playbook、Skill，不全量扫描。项目适用约束优先于通用经验，不覆盖授权、安全或强制协议要求。
+- 核对共享 eStack 固定版本，不自动升级。根据共享 eStack 根目录 knowledge/README.md 的索引与加载规则，先读当前项目 .estack/knowledge/README.md（存在时）及必要条目，再按任务选择相关 domains 和 Global 知识；不全量扫描。项目适用约束优先于通用经验，不覆盖授权、安全或强制协议要求。
 - 恢复任务时核对 Git 工作树、板卡、配置、产物与证据适用性，过期证据不得沿用。
-- 过渡期：知识库、Schema、State Manager、Gate Checker 未实现时使用已有资料和工具。旧 profile 仅作已有资料读取，不是新架构必选字段。不得声称自动校验或自动恢复已实现。
+- 过渡期：Schema、State Manager、Gate Checker 未实现时使用已有资料和工具；领域可由项目规则明确声明，不依赖尚未定义的配置字段。知识加载是指令约定，不声称自动索引、自动校验或自动恢复已实现。
 
 ## 2. Classify and assess
 
