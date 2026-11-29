@@ -6,7 +6,7 @@ V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
 
 ## V0.2.0 设计基线
 
-下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。以下使用方式仍对应 V0.1.0；V0.2.0 尚未实现或发布。
+下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。以下接入及 CLI 用法仍对应 V0.1.0；知识库迁移、Schema、Python 状态和门禁工具待实现，V0.2.0 尚未发布。
 
 ## 使用方式
 
