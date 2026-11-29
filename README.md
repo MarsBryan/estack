@@ -6,7 +6,7 @@ V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
 
 ## V0.2.0 设计基线
 
-下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。已完成 [分层知识库](knowledge/README.md) 与 [知识迁移规范](docs/architecture/knowledge-management.md)。[数据契约](docs/architecture/data-contracts.md) 与独立 Schema 已实现；Python 状态和门禁工具及全局安装机制仍待实现，V0.2.0 尚未发布。
+下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。已完成 [分层知识库](knowledge/README.md) 与 [知识迁移规范](docs/architecture/knowledge-management.md)。[数据契约](docs/architecture/data-contracts.md) 与独立 Schema 已实现；[确定性执行层](docs/architecture/execution-layer.md) 已实现；全局安装机制、Harness 和实机集成验收仍待完成，V0.2.0 尚未发布。
 
 ## 使用方式
 
@@ -39,17 +39,18 @@ V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
 
 安装 `requirements.txt` 后，使用 `python tools/validate.py project templates/project.yaml`、`python tools/validate.py state templates/state.json` 检查结构；合法模板不表示可以执行或验收。详见 [数据契约](docs/architecture/data-contracts.md)。
 
-## CLI 适配（旧版 JSON 配置，尚未接入新契约）
+## CLI 执行层
 
-将 `tools/project.example.json` 复制为固件项目下的 `estack-tools.json`，填入真实命令。示例中的空命令不可执行。运行：
+新项目使用 .estack/project.yaml；从共享 eStack 根执行（PROJECT 为实际目标 Git 项目路径）。
 
 ```sh
-python estack/tools/run.py --config estack-tools.json build
-python estack/tools/run.py --config estack-tools.json test
-python estack/tools/run.py --config estack-tools.json flash --allow-flash
+python tools/state.py --root PROJECT init TASK-001 feature R3
+python tools/state.py --root PROJECT show TASK-001
+python tools/run.py --root PROJECT build --run-id BUILD-001 --allow-run
+python tools/gate.py --root PROJECT TASK-001
 ```
 
-配置中的 cwd 相对配置文件所在目录；命令使用 argv 数组，不经过 shell。烧录前核对板卡与镜像，CLI 开关不是硬件安全保证。默认不执行烧录。
+状态更新、证据录入及授权约束见 [Execution Layer](docs/architecture/execution-layer.md)。烧录额外需要 --allow-flash 和真实授权；日志与退出码不等于验收通过。旧版 --config JSON 模式仍保留兼容，新项目不使用旧模式。
 
 ## 自检
 

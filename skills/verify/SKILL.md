@@ -30,4 +30,4 @@ description: 按验收条件与风险选择验证层级，记录真实证据，�
 
 未执行、模拟或编译通过不能代替实机、空口及性能 PASS。必要测试不得为规避验证而改为 NOT_APPLICABLE。人工报告注明来源及条件。证据与当前验收对象不一致时失效，重新验证受影响项。不伪造日志或记录敏感数据。
 
-输出逐项状态、证据、失败原因、人工步骤及 G4 建议。必要项全部有效 PASS 才满足 G4；缺证据时报告阻塞，失败交回 embedded-mode 修复或重新规划。按 schemas/evidence.schema.json 记录证据，可通过 tools/validate.py evidence 校验结构。Gate Checker 未实现，结构合法不等于 G4 通过。
+输出逐项状态、证据、失败原因、人工步骤及 G4 建议。必要项全部有效 PASS 才满足 G4；缺证据时报告阻塞，失败交回 embedded-mode 修复或重新规划。按 schemas/evidence.schema.json 记录证据，可通过 tools/validate.py evidence 校验结构。使用 tools/evidence.py 录入观察、tools/gate.py 检查声明项和当前指纹；结构合法或机器一致性通过不等于工程 G4 已通过。Runner 退出码仅为证据来源，不自动标 PASS。

@@ -22,7 +22,9 @@ def main():
                 "schemas/state.schema.json", "schemas/evidence.schema.json", "tools/validate.py",
                 "requirements.txt", "tests/test_contracts.py", "docs/architecture/data-contracts.md", "tools/project.example.json", "tools/run.py",
                 "knowledge/README.md", "docs/architecture/knowledge-management.md",
-                "tests/knowledge-cases.md"]
+                "tests/knowledge-cases.md", "tools/state.py", "tools/gate.py", "tools/evidence.py",
+                "tools/common.py", "tools/runner.py", "tests/test_execution.py",
+                "docs/architecture/execution-layer.md"]
     required += [f"knowledge/global/{name}.md" for name in GLOBAL]
     required += [f"knowledge/domains/{name}/README.md" for name in DOMAINS]
     for path in required:

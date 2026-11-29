@@ -6,6 +6,9 @@ from pathlib import Path
 
 
 def main():
+    if "--root" in sys.argv[1:] or any(a.startswith("--root=") for a in sys.argv[1:]):
+        from runner import main as contract_main
+        return contract_main()
     p = argparse.ArgumentParser(description="Run a project-defined engineering command")
     p.add_argument("--config", required=True, type=Path)
     p.add_argument("action", choices=["build", "flash", "test"])
