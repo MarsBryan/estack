@@ -1,0 +1,19 @@
+schema_version: "1.0.0"
+estack:
+  ref: null
+project:
+  name: null
+  domains: []
+platform:
+  soc: null
+  board: null
+  sdk: null
+  toolchain: null
+tools:
+  cwd: "."
+  build: null
+  flash: null
+  test: null
+constraints: []
+policy:
+  flash_requires_approval: true

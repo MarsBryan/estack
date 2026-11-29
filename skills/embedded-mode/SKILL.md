@@ -13,7 +13,7 @@ description: 嵌入式工程入口；按任务类型和风险动态选择 Skills
 - 优先读取 .estack/project.yaml、目标 board/SoC、SDK、构建方式、验收约束与 eStack 版本；缺项标 UNKNOWN，不猜测硬件参数。检查相关源码、规格及测试。
 - 核对共享 eStack 固定版本，不自动升级。根据共享 eStack 根目录 knowledge/README.md 的索引与加载规则，先读当前项目 .estack/knowledge/README.md（存在时）及必要条目，再按任务选择相关 domains 和 Global 知识；不全量扫描。项目适用约束优先于通用经验，不覆盖授权、安全或强制协议要求。
 - 恢复任务时核对 Git 工作树、板卡、配置、产物与证据适用性，过期证据不得沿用。
-- 过渡期：Schema、State Manager、Gate Checker 未实现时使用已有资料和工具；领域可由项目规则明确声明，不依赖尚未定义的配置字段。知识加载是指令约定，不声称自动索引、自动校验或自动恢复已实现。
+- 读取 docs/architecture/data-contracts.md 及项目配置；使用共享 tools/validate.py 校验结构。缺配置可继续只读调查；空配置或结构非法不得执行依赖它的操作。State Manager、Gate Checker 尚未实现，不声称自动恢复、语义校验或工具授权已实现。
 
 ## 2. Classify and assess
 
@@ -64,7 +64,7 @@ Gate 不等于 Skill；合并或省略 Skill 不代表可以省略适用 Gate。
 
 R0/R1 默认会话内管理；R2 在项目 .estack/tasks/<task-id>/task.md 记录需求、计划、验收、验证和下一步；R3 另用 state.json 保存结构化恢复信息。跨会话、人工测试等待等可增加持久化。证据保存在项目 .estack/evidence/ 或获准位置，不记录完整对话、内部推理或敏感日志。
 
-建议阶段：CREATED → PLANNED → EXECUTING → VERIFYING → COMPLETED；失败回退到规划或执行，缺条件进入 BLOCKED，恢复前重新核对上下文。具体字段、转换、原子写入及 CLI 由后续 Schema/Tools 定义。过渡期需要持久化时先记录 task.md 和缺失的结构化能力，不生成未经定义的 state.json，不冒用未实现命令。不得静默覆盖已有状态。
+建议阶段：CREATED → PLANNED → EXECUTING → VERIFYING → COMPLETED；失败回退到规划或执行，缺条件进入 BLOCKED，恢复前重新核对上下文。字段及结构见 schemas/state.schema.json；可从 templates/state.json 初始化并使用 tools/validate.py 检查结构。状态转换、原子写入和自动恢复仍由后续 Tools 实现，不冒用未实现命令。不得静默覆盖已有状态。
 
 ## 6. Evaluate, iterate and exit
 

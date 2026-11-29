@@ -6,13 +6,13 @@ V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
 
 ## V0.2.0 设计基线
 
-下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。已完成 [分层知识库](knowledge/README.md) 与 [知识迁移规范](docs/architecture/knowledge-management.md)。Schema、Python 状态和门禁工具及全局安装机制仍待实现，V0.2.0 尚未发布。
+下一版本的架构规范和八项已接受决策见 [设计文档](docs/README.md)。开发中已重构 [embedded-mode 决策层](skills/embedded-mode/SKILL.md)、Playbooks 及相关 Skills；[行为验收用例](tests/decision-layer-cases.md) 待 Harness 实测。已完成 [分层知识库](knowledge/README.md) 与 [知识迁移规范](docs/architecture/knowledge-management.md)。[数据契约](docs/architecture/data-contracts.md) 与独立 Schema 已实现；Python 状态和门禁工具及全局安装机制仍待实现，V0.2.0 尚未发布。
 
 ## 使用方式
 
 1. 将 `templates/AGENTS.md` 复制到目标固件项目根目录；已有 AGENTS.md 时手工合并，不覆盖。
 2. 将本仓库放在目标项目的 `estack/`（或在 AGENTS.md 中指定实际路径）。
-3. 在项目规则中声明适用技术领域（可多选，如 beacon、ble、low-power），填写板卡、SDK、工具链及验收阈值；按任务读取 [知识索引](knowledge/README.md) 的相关条目。具体项目知识保存在项目 `.estack/knowledge/`（按需创建）。
+3. 复制 `templates/project.yaml` 至项目 `.estack/project.yaml`，填写固定版本、适用领域（可多选）、板卡、SDK、工具链及验收阈值；按任务读取 [知识索引](knowledge/README.md) 的相关条目。具体项目知识保存在项目 `.estack/knowledge/`（按需创建）。
 4. 在支持读取项目文件的 Agent 中明确要求：读取 `estack/skills/embedded-mode/SKILL.md`，执行任务。
 5. 按任务选择一个 playbook，按需读取 Skill。默认单 Agent，不要求多 Agent 或生成大量文档。
 
@@ -35,7 +35,11 @@ V0.1.0 | 适用于 Beacon、BLE/LoRaWAN 通信模组及小型 MCU 固件。
 - 不把密钥、设备身份凭据、客户数据和私有日志提交到 Git。
 - 默认最小变更、可回退、按风险选择验证。
 
-## CLI 适配
+## 数据校验
+
+安装 `requirements.txt` 后，使用 `python tools/validate.py project templates/project.yaml`、`python tools/validate.py state templates/state.json` 检查结构；合法模板不表示可以执行或验收。详见 [数据契约](docs/architecture/data-contracts.md)。
+
+## CLI 适配（旧版 JSON 配置，尚未接入新契约）
 
 将 `tools/project.example.json` 复制为固件项目下的 `estack-tools.json`，填入真实命令。示例中的空命令不可执行。运行：
 
@@ -50,6 +54,7 @@ python estack/tools/run.py --config estack-tools.json flash --allow-flash
 ## 自检
 
 ```sh
+python -m pip install -r requirements.txt
 python tools/check.py
 python -m unittest discover -s tests -v
 ```

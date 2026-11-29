@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "id": null,
+  "type": null,
+  "risk": null,
+  "status": "CREATED",
+  "context": {
+    "git_commit": null,
+    "worktree_sha256": null,
+    "config_sha256": null,
+    "board": null,
+    "artifact_sha256": null
+  },
+  "gates": {
+    "G1": {
+      "status": "PENDING",
+      "reason": null,
+      "evidence_ids": []
+    },
+    "G2": {
+      "status": "PENDING",
+      "reason": null,
+      "evidence_ids": []
+    },
+    "G3": {
+      "status": "PENDING",
+      "reason": null,
+      "evidence_ids": []
+    },
+    "G4": {
+      "status": "PENDING",
+      "reason": null,
+      "evidence_ids": []
+    },
+    "G5": {
+      "status": "PENDING",
+      "reason": null,
+      "evidence_ids": []
+    }
+  },
+  "required_checks": [],
+  "blocker": null,
+  "next_action": "明确任务、验收条件和风险"
+}

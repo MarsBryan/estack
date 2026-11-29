@@ -6,6 +6,7 @@
 - [实施与验收计划](architecture/implementation-plan.md)
 - [ADR 索引](adr/README.md)
 - [知识管理实施说明](architecture/knowledge-management.md)
+- [数据契约 1.0.0](architecture/data-contracts.md)
 
 原始实现基线：V0.1.0，commit `640380435b3ad8961c23f0ee83f0bfa5681fb805`。目标版本为 V0.2.0；实现、测试和发布完成前不修改 VERSION。
 
