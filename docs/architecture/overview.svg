@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="770" viewBox="0 0 880 770" role="img" aria-labelledby="title desc">
+<title id="title">eStack Architecture</title>
+<desc id="desc">Agent Harness, shared eStack decision layer, six capability components, four execution tools and isolated target embedded project.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#7e94b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-family="Arial, 'Noto Sans', sans-serif">
+<rect x="1" y="1" width="878" height="768" rx="20" fill="#0d1420" stroke="#28374b" stroke-width="1"/>
+<rect x="28" y="24" width="824" height="80" rx="13" fill="#151f2d" stroke="#35465c" stroke-width="1"/>
+<text x="440" y="52" font-size="23" font-weight="700" fill="#f2f6fc" text-anchor="middle" dominant-baseline="middle">Agent Harness</text>
+<text x="440" y="78" font-size="15" font-weight="400" fill="#a8b8cb" text-anchor="middle" dominant-baseline="middle">Model invocation · Context · Interaction</text>
+<path d="M440 111 V132" stroke="#7e94b0" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+<rect x="28" y="140" width="824" height="354" rx="14" fill="#111b28" stroke="#35465c" stroke-width="1"/>
+<text x="52" y="163" font-size="17" font-weight="700" fill="#dce5f1" text-anchor="start" dominant-baseline="middle">Shared eStack</text>
+<text x="828" y="163" font-size="11" font-weight="600" fill="#90a5be" text-anchor="end" dominant-baseline="middle">VERSION-PINNED</text>
+<rect x="52" y="182" width="776" height="62" rx="9" fill="#183457" stroke="#426c9d" stroke-width="1"/>
+<text x="440" y="202" font-size="22" font-weight="700" fill="#f0f6ff" text-anchor="middle" dominant-baseline="middle">embedded-mode</text>
+<text x="440" y="225" font-size="14" font-weight="400" fill="#bed6f4" text-anchor="middle" dominant-baseline="middle">Decision Layer · Engineering decisions &amp; routing</text>
+<path d="M440 248 V262" stroke="#7e94b0" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+<rect x="52" y="270" width="252" height="36" rx="8" fill="#192433" stroke="#344459" stroke-width="1"/><text x="178" y="288" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Skills</text>
+<rect x="314" y="270" width="252" height="36" rx="8" fill="#192433" stroke="#344459" stroke-width="1"/><text x="440" y="288" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Playbooks</text>
+<rect x="576" y="270" width="252" height="36" rx="8" fill="#192433" stroke="#344459" stroke-width="1"/><text x="702" y="288" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Knowledge</text>
+<rect x="52" y="315" width="252" height="36" rx="8" fill="#192433" stroke="#344459" stroke-width="1"/><text x="178" y="333" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Templates</text>
+<rect x="314" y="315" width="252" height="36" rx="8" fill="#192433" stroke="#344459" stroke-width="1"/><text x="440" y="333" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Schemas</text>
+<rect x="576" y="315" width="252" height="36" rx="8" fill="#192433" stroke="#344459" stroke-width="1"/><text x="702" y="333" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Tools</text>
+<path d="M52 365 H828" stroke="#304054" stroke-width="1"/>
+<text x="440" y="380" font-size="16" font-weight="600" fill="#b9cde4" text-anchor="middle" dominant-baseline="middle">Python Execution Layer</text>
+<rect x="52" y="395" width="382" height="36" rx="8" fill="#151f2d" stroke="#344459" stroke-width="1"/><text x="243" y="413" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">State Manager</text>
+<rect x="446" y="395" width="382" height="36" rx="8" fill="#151f2d" stroke="#344459" stroke-width="1"/><text x="637" y="413" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Gate Checker</text>
+<rect x="52" y="440" width="382" height="36" rx="8" fill="#151f2d" stroke="#344459" stroke-width="1"/><text x="243" y="458" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Tool Runner</text>
+<rect x="446" y="440" width="382" height="36" rx="8" fill="#151f2d" stroke="#344459" stroke-width="1"/><text x="637" y="458" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Evidence Collector</text>
+<path d="M440 503 V531" stroke="#7e94b0" stroke-width="1.8" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="28" y="540" width="824" height="187" rx="14" fill="#151d29" stroke="#3c485a" stroke-width="1"/>
+<text x="52" y="563" font-size="17" font-weight="700" fill="#e6edf6" text-anchor="start" dominant-baseline="middle">Target Embedded Project</text>
+<text x="828" y="563" font-size="11" font-weight="600" fill="#9aaabd" text-anchor="end" dominant-baseline="middle">PROJECT-LOCAL</text>
+<rect x="52" y="584" width="382" height="36" rx="8" fill="#222c3a" stroke="#455264" stroke-width="1"/><text x="243" y="602" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Project Config</text>
+<rect x="446" y="584" width="382" height="36" rx="8" fill="#222c3a" stroke="#455264" stroke-width="1"/><text x="637" y="602" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Project Knowledge</text>
+<rect x="52" y="628" width="382" height="36" rx="8" fill="#222c3a" stroke="#455264" stroke-width="1"/><text x="243" y="646" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Task State</text>
+<rect x="446" y="628" width="382" height="36" rx="8" fill="#222c3a" stroke="#455264" stroke-width="1"/><text x="637" y="646" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Evidence</text>
+<rect x="52" y="672" width="382" height="36" rx="8" fill="#222c3a" stroke="#455264" stroke-width="1"/><text x="243" y="690" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Firmware / SDK</text>
+<rect x="446" y="672" width="382" height="36" rx="8" fill="#222c3a" stroke="#455264" stroke-width="1"/><text x="637" y="690" font-size="16" font-weight="500" fill="#dce5f1" text-anchor="middle" dominant-baseline="middle">Board / Instruments</text>
+<text x="440" y="748" font-size="13" font-weight="400" fill="#a8b8cb" text-anchor="middle" dominant-baseline="middle">Shared engineering capabilities · Isolated project configuration, knowledge, state and evidence</text>
+</g>
+</svg>
