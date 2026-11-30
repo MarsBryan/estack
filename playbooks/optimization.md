@@ -2,11 +2,10 @@
 
 Skills: investigate → architect → implement → review → verify → deliver
 
-遵守 embedded-mode 风险、状态与 Gate 规则。baseline 是测量活动，不是新增 Skill；R1 也不能省略必要基线。
+按 embedded-mode 的 Risk 与 Gate 选择活动；R1 仍需 Baseline。
 
-1. 明确性能指标、测量条件、目标与允许回归范围（G1）；获取可信基线，记录版本、板卡、电压、环境、工具、配置及测量窗口。
-2. investigate 确认瓶颈；architect 按需评估收益、风险、单变量方案及回退（适用 G2）；最小实现并审查（G3）。
-3. verify 在可比条件下复测指标与相关功能（G4）；功耗/RF/时序指标需要适用 L6 实测。缺基线、实测或可比性不得宣称性能改善。
-4. deliver 给出基线、复测、差异、回归与限制（G5）；证据不足只报告候选改动及待测事项。
-
-输出：基线/复测证据、变更、Gate、结果与下一步。有证据的可复用经验才加载 reflect。
+1. Baseline：明确指标、目标、允许回归、测量条件；记录版本、板卡、电压、环境、工具、配置、窗口及实际基线；缺基线仅调查或提出候选。
+2. Bottleneck：用证据定位瓶颈；按需 architect 评估收益、单变量方案、风险与回退。
+3. Change：最小实现并审查。
+4. Compare：可比条件下复测指标及功能回归；功耗/RF/时序需适用 L6 实测。
+5. Delivery：给出基线、复测、差异、回归与限制；缺基线、实测或可比性仅报告候选；由 embedded-mode 决定退出。
