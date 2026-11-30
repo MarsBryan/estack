@@ -1,6 +1,8 @@
 # eStack — Embedded Engineering Agent Stack
 
-面向小型嵌入式项目的轻量级 AI Agent 工程工作流框架。通过可复用的工程能力、按风险动态编排的工作流及可追溯的验证证据，建立从需求到交付的开发闭环。
+**面向小型嵌入式项目的轻量级 AI Agent 工程框架。**
+
+在现有 Agent Harness 上复用工程决策、专项能力和确定性工具，建立需求 → 设计 → 实现 → 构建 → 测试 → 审查 → 交付的工程闭环。按任务风险选择必要步骤，以可追溯证据验证结果。
 
 ## 1. Architecture | 架构
 
@@ -23,16 +25,20 @@ flowchart TD
         TP["Templates"]
     end
     subgraph Project["Target Embedded Project · 项目隔离"]
-        A["AGENTS.md / project.yaml"]
+        A["AGENTS.md"]
+        PC["Project Config · project.yaml"]
         PK["Project Knowledge"]
         ST["Task / State / Evidence"]
         FW["Firmware / SDK / Board / Instruments"]
     end
     A --> D
+    PC --> D
+    PC --> E
     PK --> D
-    TP --> A
-    TP --> ST
-    SM --> ST
+    TP -. "初始化" .-> A
+    TP -. "初始化" .-> PC
+    TP -. "初始化任务记录" .-> ST
+    SM <--> ST
     EC --> ST
     ST --> GC
     TR --> FW
@@ -55,7 +61,7 @@ flowchart TD
 - **Hybrid Execution**：Agent 负责工程判断；Python CLI 负责确定性操作与声明记录的一致性检查。
 - **Hybrid Integration**：共享 eStack 能力，各目标项目独立维护配置、知识、状态及证据。
 - **Hierarchical Knowledge**：Global / Domain / Project 三级知识按需加载；经核实、脱敏和审查后才向共享知识库沉淀经验。
-- **Independent Contracts**：Templates 与 JSON Schema 独立维护，不使用 Profiles 作为固定产品配置。
+- **Independent Contracts**：Templates 与 JSON Schema 独立维护，数据结构校验与工程语义判断分离。
 
 架构依据：[总体架构规范](docs/architecture/v0.2.0.md) · [八项 ADR](docs/adr/README.md)。
 
@@ -68,7 +74,9 @@ eStack 服务于个人开发者及小型团队的小型嵌入式工程，包括�
 - 电池供电设备、低功耗固件及资源受限系统；
 - 板级适配、SDK 升级和跨平台移植。
 
-框架设计不绑定特定产品、芯片厂商、RTOS、通信协议或构建系统；实际支持取决于目标项目的 SDK、工具链、配置与验证条件。现有领域知识只是可扩展的工程参考，不定义框架的适用范围。
+框架设计不绑定特定产品、芯片厂商、RTOS、通信协议或构建系统；适用于裸机或 RTOS 工程，实际支持取决于目标项目的 SDK、工具链、配置与验证条件。
+
+当前 [领域知识库](knowledge/README.md) 包含 Beacon、BLE、LoRaWAN、通信模组、低功耗及 RF。这些是已收录的技术领域，不是产品类型限制。当前 [project schema](schemas/project.schema.json) 仅接受上述六种 domain 标识；其他类型项目可使用空 `domains: []`、Global 知识及 Project 知识。新增共享领域需同步更新数据契约及相关检查。
 
 eStack 不是 RTOS、固件 SDK、独立 Agent Harness、CI 系统或硬件测试平台。默认采用单 Agent、按需加载上下文，不引入常驻服务、数据库、RAG 或复杂多 Agent 调度。框架可指导工程工作，但不能替代真实硬件测试或必要的人工审批。
 
@@ -91,7 +99,7 @@ flowchart TD
 
 | 任务 | 默认路径 |
 | --- | --- |
-| Inquiry | investigate → respond（只读） |
+| Inquiry | investigate（按需）→ respond（只读） |
 | [Feature](playbooks/feature.md) | architect → implement → review → verify → deliver |
 | [Bugfix](playbooks/bugfix.md) | investigate → implement → review → verify → deliver |
 | [Porting](playbooks/porting.md) | investigate → architect → implement → review → verify → deliver |
@@ -153,18 +161,28 @@ target-project/                      # 目标项目（示意）
 └── src/                             # 既有固件工程，布局不受 eStack 约束
 ```
 
+### Knowledge / 知识加载
+
+| 层级 | 内容 | 所在位置 |
+| --- | --- | --- |
+| Global | 编码、并发、测试等跨项目知识 | 共享 `knowledge/global/` |
+| Domain | 特定技术领域的工程检查点与验证建议 | 共享 `knowledge/domains/` |
+| Project | 板级约束、设计决策、已知问题与经验 | 目标项目 `.estack/knowledge/` |
+
+优先核对项目规则与适用知识，再按任务加载必要领域及通用知识；不全量扫描。项目约束不得覆盖安全、授权或强制规范。临时任务状态与证据默认建议忽略，重要结果显式归档；凭据及敏感日志不得提交。
+
 ### Quick Start
 
 当前支持通用文件读取方式，不依赖 Harness 原生 Skill 自动发现。
 
 1. 获取 eStack：`git clone https://github.com/MarsBryan/estack.git`，检出选定的固定版本或 commit。
 2. 将 [templates/AGENTS.md](templates/AGENTS.md) 复制或合并至目标项目根目录，填入共享 eStack 的实际路径和项目规则；不覆盖已有规则。
-3. 将 [templates/project.yaml](templates/project.yaml) 复制到目标项目的 `.estack/project.yaml`。填写 eStack ref、项目名、目标板、SoC、SDK、工具链、所需命令及验收约束；按实际任务选择技术领域。
+3. 将 [templates/project.yaml](templates/project.yaml) 复制到目标项目的 `.estack/project.yaml`。填写 eStack ref、项目名、目标板、SoC、SDK、工具链、所需命令及验收约束；按实际任务选择已有技术领域，或保留空 domains 列表。工具命令使用 argv 数组，不使用 shell 字符串。
 4. 在隔离的 Python 环境中，从共享 eStack 根目录安装依赖：`python -m pip install -r requirements.txt`。
 5. 校验配置：`python tools/validate.py project PROJECT/.estack/project.yaml`（PROJECT 替换为实际项目路径）。
 6. 在能够读取工程文件的 Agent 中发起任务：
 
-   > 读取项目 AGENTS.md 和共享 eStack 的 embedded-mode/SKILL.md，按任务类型与风险选择流程，完成指定工程任务并报告验证证据。
+   > 读取项目 AGENTS.md 和共享 eStack 的 skills/embedded-mode/SKILL.md，按任务类型与风险选择流程，完成指定工程任务并报告验证证据。
 
 只读调查不强制创建任务状态；执行层需要目标项目为已有 HEAD 的 Git 仓库，并具备相应配置及实际授权。模板结构合法不代表已具备执行条件。当前需人工确认共享版本，尚未提供完整的自动安装、版本解析或 Harness 原生集成机制。
 
@@ -199,10 +217,10 @@ python tools/gate.py --root PROJECT TASK-001
 | --- | --- |
 | 架构与八项 ADR | 已建立设计基线 |
 | 决策层与 Playbooks | 已重构，真实 Harness 行为待验收 |
-| 分层知识库 | 已迁移，Profiles 已移除 |
+| 分层知识库 | 已建立 Global / Domain / Project 分层机制 |
 | Templates / Schemas | 已实现数据契约与结构校验 |
 | Python Execution Layer | 已实现，包含单元测试 |
-| 全局安装、版本锁定与 Harness 集成 | 待完成 |
+| 全局安装、自动版本解析与 Harness 集成 | 待完成 |
 | 跨平台及真实嵌入式项目验证 | 待验收 |
 
 框架测试与产品测试独立；当前不提供特定厂商 SDK 的现成可运行烧录配置，也不宣称完成真实板卡验证。
