@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "TELINK-TC321X-PM-001",
+  "title": "Deep Retention 唤醒：区分 RAM 保留与硬件重配",
+  "summary": "预防深度保留唤醒后业务状态被清空、或保留状态仍在但外设没有恢复。此为官方约束案例，不是假定发生的现场故障。",
+  "vendor": "telink",
+  "chip_family": "TC321x",
+  "chip_models": [],
+  "sdk": "Telink TC BLE Single Connection SDK",
+  "sdk_versions": [],
+  "hardware": null,
+  "toolchain": null,
+  "category": "低功耗",
+  "tags": [
+    "retention",
+    "wake",
+    "linker"
+  ],
+  "symptom_keywords": [
+    "休眠后状态丢失",
+    "唤醒后初始化异常"
+  ],
+  "error_codes": [],
+  "problem_type": "documented_constraint",
+  "root_cause_summary": "保留 SRAM、外设状态重置和冷启动路径是不同条件。错误分类或段布局可分别造成相似现象。",
+  "solution_summary": "先记录唤醒分类，再看 MAP/链接段与初始化路径，再按实际 SDK 样例恢复必要硬件。",
+  "applicability": "SDK BLE PM 的适用链路角色和状态须按所用版本核对。不可把旧 B85/B87 示例、容量或功耗直接套到 TC321x。",
+  "limitations": [
+    "官方描述确认；当前试行没有示波器、MAP 或设备运行结果。",
+    "SDK BLE PM 的适用链路角色和状态须按所用版本核对。不可把旧 B85/B87 示例、容量或功耗直接套到 TC321x。"
+  ],
+  "confidence_level": "L2",
+  "verification_status": "官方行为已核；诊断方案未执行",
+  "resolution_status": "documented_constraint",
+  "related_cases": [],
+  "supersedes": [],
+  "conflicting_cases": [],
+  "source_count": 1,
+  "artifact_availability": {
+    "raw_evidence_saved": false,
+    "patch_saved": false,
+    "verification_protocol": "tests/verification.md",
+    "verification_protocol_executed": false
+  },
+  "reuse_readiness": "R2",
+  "missing_information": [
+    "目标芯片/SDK patch",
+    "MAP 与实际保留区",
+    "真机唤醒与 BLE 结果"
+  ],
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "last_reviewed_at": "2026-12-22"
+}
