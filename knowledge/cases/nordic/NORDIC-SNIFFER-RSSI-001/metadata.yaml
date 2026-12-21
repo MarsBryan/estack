@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "id": "NORDIC-SNIFFER-RSSI-001",
+  "title": "nRF Sniffer：RSSI 捕获门限可能隐藏 BLE 数据帧",
+  "summary": "已启用 RSSI 捕获过滤时，抓包看不到某方向的 ATT 数据，不能据此判断端点未发送。",
+  "vendor": "nordic",
+  "chip_family": null,
+  "chip_models": [],
+  "sdk": null,
+  "sdk_versions": [],
+  "hardware": null,
+  "toolchain": "Wireshark；nRF Util BLE Sniffer",
+  "category": "BLE",
+  "tags": [
+    "RSSI",
+    "Wireshark",
+    "ATT"
+  ],
+  "symptom_keywords": [
+    "只见 Notification",
+    "Write Command 不可见"
+  ],
+  "error_codes": [],
+  "problem_type": "capture_filter",
+  "root_cause_summary": "未达到工具所配 RSSI 下限的报文不进入捕获。此规则本身不能证明具体链路故障。",
+  "solution_summary": "首轮使用无 RSSI 捕获门限的私有基准抓包，先确认连接及实际 Write Value Handle，再处理筛选。",
+  "applicability": "使用 Nordic nRF Sniffer 的 RSSI 捕获过滤，实际支持以工具版本为准。",
+  "limitations": [
+    "未执行受控 A/B 或 PCAP 回放；不能从 Sniffer 单独证明端到端交付。"
+  ],
+  "confidence_level": "L2",
+  "verification_status": "官方规则已核；规程未执行",
+  "resolution_status": "documented_diagnostic",
+  "related_cases": [],
+  "supersedes": [],
+  "conflicting_cases": [],
+  "source_count": 1,
+  "artifact_availability": {
+    "raw_evidence_saved": false,
+    "patch_saved": false,
+    "verification_protocol": "tests/verification.md",
+    "verification_protocol_executed": false
+  },
+  "reuse_readiness": "R3",
+  "missing_information": [
+    "受控抓包与工具版本",
+    "两端 UART 字节比对"
+  ],
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "last_reviewed_at": "2026-12-22"
+}

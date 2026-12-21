@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "type": "official_sdk_documentation",
+      "title": "Low Power Management → TC321x Low Power Mode、API pm_is_MCU_deepRetentionWakeup、BLE PM for Link Layer",
+      "url": "https://doc.telink-semi.cn/doc/en/software/res/sdk/ble/tc_ble_en/tc_ble_single_connection_en/",
+      "author": null,
+      "publisher": "Telink Semiconductor",
+      "published_at": null,
+      "updated_at": null,
+      "accessed_at": "2026-12-22",
+      "sdk_version": null,
+      "source_authority": "vendor_primary",
+      "license": "未确认再分发许可；仅链接与原创提炼",
+      "supported_claims": [
+        "保留 SRAM、外设状态重置和冷启动路径是不同条件。错误分类或段布局可分别造成相似现象。",
+        "先记录唤醒分类，再看 MAP/链接段与初始化路径，再按实际 SDK 样例恢复必要硬件。"
+      ],
+      "limitations": [
+        "SDK BLE PM 的适用链路角色和状态须按所用版本核对。不可把旧 B85/B87 示例、容量或功耗直接套到 TC321x。"
+      ]
+    }
+  ]
+}

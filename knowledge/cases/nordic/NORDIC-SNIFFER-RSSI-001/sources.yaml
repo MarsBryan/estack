@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "type": "official_documentation",
+      "title": "Running nRF Sniffer，RSSI capture filter",
+      "url": "https://docs.nordicsemi.com/r/bundle/nrfutil/page/nrfutil-ble-sniffer/wireshark_sniffer_running.html",
+      "author": null,
+      "publisher": "Nordic Semiconductor",
+      "published_at": null,
+      "updated_at": null,
+      "accessed_at": "2026-12-22",
+      "sdk_version": null,
+      "source_authority": "vendor_primary",
+      "license": "未确认再分发许可；仅链接与原创提炼",
+      "supported_claims": [
+        "RSSI 捕获过滤只保留达到设定条件的报文。"
+      ],
+      "limitations": [
+        "公开工具行为，不证明任何特定设备发送、接收或交付。"
+      ]
+    }
+  ]
+}

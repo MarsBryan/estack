@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "type": "official_errata",
+      "title": "Anomaly 198，Conditions / Workaround",
+      "url": "https://docs.nordicsemi.com/r/bundle/errata_nrf52840_rev1/page/err/nrf52840/rev1/latest/anomaly_840_198.html?contentId=5DcOyCIiWR6HM5qb9DJgZQ",
+      "author": null,
+      "publisher": "Nordic Semiconductor",
+      "published_at": null,
+      "updated_at": null,
+      "accessed_at": "2026-12-22",
+      "sdk_version": null,
+      "source_authority": "vendor_primary",
+      "license": "未确认再分发许可；仅链接与原创提炼",
+      "supported_claims": [
+        "特定并发访问时仲裁未按预期阻塞，导向 SPIM3 TX 损坏；限定 Nordic 公布条件。",
+        "给 TX 缓冲区专用 RAM AHB slave，隔离 CPU 应用数据；并同步禁止 CPU 在发送期间写 TX 缓冲区。"
+      ],
+      "limitations": [
+        "不泛化到其它 SPIM 实例或未核对修订；一次无错误不能证明规避已覆盖实际负载。"
+      ]
+    }
+  ]
+}

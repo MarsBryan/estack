@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "scope": "公开案例试行；保留 Global / Domain / Project 分层",
+  "as_of": "2026-12-22",
+  "cases": [
+    {
+      "id": "NORDIC-SNIFFER-RSSI-001",
+      "title": "nRF Sniffer：RSSI 捕获门限可能隐藏 BLE 数据帧",
+      "path": "knowledge/cases/nordic/NORDIC-SNIFFER-RSSI-001",
+      "vendor": "nordic",
+      "category": "BLE",
+      "confidence_level": "L2",
+      "reuse_readiness": "R3",
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "TELINK-TC321X-PM-001",
+      "title": "Deep Retention 唤醒：区分 RAM 保留与硬件重配",
+      "path": "knowledge/cases/telink/TELINK-TC321X-PM-001",
+      "vendor": "telink",
+      "category": "低功耗",
+      "confidence_level": "L2",
+      "reuse_readiness": "R2",
+      "updated_at": "2026-12-22"
+    },
+    {
+      "id": "NORDIC-NRF52840-SPIM-198",
+      "title": "SPIM3 发送损坏：检查 TX 缓冲区所在 AHB RAM",
+      "path": "knowledge/cases/nordic/NORDIC-NRF52840-SPIM-198",
+      "vendor": "nordic",
+      "category": "SPI / 芯片缺陷",
+      "confidence_level": "L2",
+      "reuse_readiness": "R3",
+      "updated_at": "2026-12-22"
+    }
+  ]
+}

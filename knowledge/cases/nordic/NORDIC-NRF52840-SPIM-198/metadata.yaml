@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "id": "NORDIC-NRF52840-SPIM-198",
+  "title": "SPIM3 发送损坏：检查 TX 缓冲区所在 AHB RAM",
+  "summary": "nRF52840 SPIM3 在特定 CPU/EasyDMA 访问条件下可能发错数据。",
+  "vendor": "nordic",
+  "chip_family": "nRF52",
+  "chip_models": [
+    "nRF52840"
+  ],
+  "sdk": null,
+  "sdk_versions": [],
+  "hardware": null,
+  "toolchain": null,
+  "category": "SPI / 芯片缺陷",
+  "tags": [
+    "SPIM3",
+    "EasyDMA",
+    "AHB",
+    "PAN198"
+  ],
+  "symptom_keywords": [
+    "MOSI 偶发字节错",
+    "TXD.PTR"
+  ],
+  "error_codes": [],
+  "problem_type": "vendor_workaround",
+  "root_cause_summary": "特定并发访问时仲裁未按预期阻塞，导向 SPIM3 TX 损坏；限定 Nordic 公布条件。",
+  "solution_summary": "给 TX 缓冲区专用 RAM AHB slave，隔离 CPU 应用数据；并同步禁止 CPU 在发送期间写 TX 缓冲区。",
+  "applicability": "不泛化到其它 SPIM 实例或未核对修订；一次无错误不能证明规避已覆盖实际负载。",
+  "limitations": [
+    "公开原文有结论但无可复用原始数据；当前未上板。",
+    "不泛化到其它 SPIM 实例或未核对修订；一次无错误不能证明规避已覆盖实际负载。"
+  ],
+  "confidence_level": "L2",
+  "verification_status": "Nordic 勘误已核；未实机复现",
+  "resolution_status": "vendor_workaround",
+  "related_cases": [],
+  "supersedes": [],
+  "conflicting_cases": [],
+  "source_count": 1,
+  "artifact_availability": {
+    "raw_evidence_saved": false,
+    "patch_saved": false,
+    "verification_protocol": "tests/verification.md",
+    "verification_protocol_executed": false
+  },
+  "reuse_readiness": "R3",
+  "missing_information": [
+    "目标 MAP 与 AHB 分区",
+    "并发负载与 MOSI 记录",
+    "规避前后真实结果"
+  ],
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "last_reviewed_at": "2026-12-22"
+}
